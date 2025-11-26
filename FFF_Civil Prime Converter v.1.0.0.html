@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO & Social Media Tags -->
+    <title>Universal Precision Converter - โดย FIRSTFIRSTFIRST</title>
+    <meta name="description" content="เครื่องมือแปลงหน่วยความแม่นยำสูง (ความยาว, พื้นที่, น้ำหนัก) ดีไซน์ล้ำสมัย ใช้งานง่าย ออกแบบโดย FIRSTFIRSTFIRST">
+    <meta property="og:title" content="Universal Precision Converter - โดย FIRSTFIRSTFIRST">
+    <meta property="og:description" content="แปลงหน่วยแม่นยำ รวดเร็ว พร้อมหน่วยไทย (ไร่-งาน-วา)">
+    <meta property="og:type" content="website">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts: Kanit -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Kanit', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8', // Cyan/Blue Highlight
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e', // Deep Navy
+                            950: '#082f49', // Darkest Navy
+                        },
+                        danger: {
+                            500: '#ef4444', // Red for Error
+                            900: '#7f1d1d',
+                        },
+                        cool: {
+                            glass: 'rgba(15, 23, 42, 0.75)',
+                            border: 'rgba(56, 189, 248, 0.2)',
+                        }
+                    },
+                    boxShadow: {
+                        'neon': '0 0 15px rgba(56, 189, 248, 0.4)',
+                        'neon-error': '0 0 15px rgba(239, 68, 68, 0.4)',
+                    },
+                    keyframes: {
+                        'fade-in-up': {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        'toast-slide': {
+                            '0%': { transform: 'translateY(100%)', opacity: '0' },
+                            '10%': { transform: 'translateY(0)', opacity: '1' },
+                            '90%': { transform: 'translateY(0)', opacity: '1' },
+                            '100%': { transform: 'translateY(100%)', opacity: '0' },
+                        },
+                        'pulse-slow': {
+                            '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+                            '50%': { opacity: '.9', transform: 'scale(1.05)' },
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-3px)' },
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fade-in-up 0.6s ease-out forwards',
+                        'toast': 'toast-slide 3s ease-in-out forwards',
+                        'pulse-badge': 'pulse-slow 3s infinite',
+                        'float-mascot': 'float 4s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #020617;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(14, 165, 233, 0.15) 0%, transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.1) 0%, transparent 25%);
+            background-attachment: fixed;
+            color: #e2e8f0;
+        }
+
+        .glass-panel {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.95));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(56, 189, 248, 0.15);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 
+                        inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-input {
+            background: rgba(2, 6, 23, 0.5);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            color: #38bdf8;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Error State Class */
+        .glass-input.error {
+            border-color: #ef4444;
+            color: #ef4444;
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.25);
+        }
+
+        .glass-input:focus {
+            background: rgba(2, 6, 23, 0.8);
+            border-color: #38bdf8;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+            outline: none;
+        }
+        
+        .glass-input.error:focus {
+            border-color: #ef4444;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.25);
+        }
+
+        .text-cool-gradient {
+            background: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 50%, #0ea5e9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; border: 2px solid #0f172a; }
+        ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+
+        /* Mascot */
+        .mascot-container {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            border-radius: 50%;
+            border: 2px solid #38bdf8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.2);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        .mascot-container:hover {
+            transform: scale(1.05) rotate(3deg);
+            border-color: #7dd3fc;
+            box-shadow: 0 0 35px rgba(56, 189, 248, 0.4);
+        }
+
+        .hard-hat {
+            position: relative;
+            width: 50px;
+            height: 26px;
+            background: #f1f5f9;
+            border-radius: 30px 30px 4px 4px;
+            z-index: 10;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+            margin-bottom: 4px;
+        }
+        .hard-hat::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -5px;
+            width: 60px;
+            height: 4px;
+            background: #f1f5f9;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .hard-hat::before {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 36px;
+            height: 3px;
+            background: #0ea5e9;
+            border-radius: 2px;
+        }
+
+        .tab-btn {
+            position: relative;
+            transition: all 0.3s ease;
+            color: #94a3b8;
+        }
+        .tab-btn:hover {
+            color: #e2e8f0;
+            background: rgba(255,255,255,0.03);
+        }
+        .tab-btn.active {
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+        }
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #38bdf8;
+            box-shadow: 0 -2px 10px rgba(56, 189, 248, 0.8);
+        }
+        
+        .table-row-hover:hover {
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.05), transparent);
+        }
+        
+        /* Clear Button Transition */
+        .clear-btn {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .clear-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center py-8 px-4 font-sans">
+
+    <div class="w-full max-w-4xl relative">
+        
+        <!-- Decoration Glows -->
+        <div class="absolute -top-20 -left-20 w-64 h-64 bg-navy-600/20 rounded-full blur-[100px] pointer-events-none animate-pulse-badge"></div>
+        <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-cyan-600/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <!-- Main Card -->
+        <main class="glass-panel rounded-2xl overflow-hidden relative z-10 animate-fade-in-up">
+            
+            <!-- Header Section -->
+            <div class="flex flex-col md:flex-row items-center justify-between p-6 md:p-8 border-b border-navy-800 bg-navy-950/30">
+                <div class="flex items-center gap-6 mb-6 md:mb-0">
+                    <!-- Mascot with Float Animation -->
+                    <div class="relative group cursor-pointer animate-float-mascot">
+                        <div class="mascot-container">
+                            <div class="hard-hat"></div>
+                        </div>
+                        <div class="absolute -bottom-1 -right-1 bg-navy-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border border-navy-900 shadow-lg z-20 tracking-wider animate-pulse-badge">
+                            ENGR.
+                        </div>
+                    </div>
+                    
+                    <div class="text-center md:text-left">
+                        <h1 class="text-3xl md:text-4xl font-bold text-cool-gradient tracking-tight mb-1 uppercase drop-shadow-sm">
+                            นักแปลงหน่วยบอย
+                        </h1>
+                        <p class="text-slate-400 text-xs font-light tracking-[0.2em] uppercase flex items-center gap-2">
+                            Universal Precision Converter 
+                            <span class="bg-navy-800 text-cyan-400 px-1.5 py-0.5 rounded text-[9px] border border-navy-600">v1.0.0</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mode Selectors (Tabs) -->
+                <div class="flex bg-navy-950/50 rounded-xl p-1 gap-1 w-full md:w-auto overflow-x-auto border border-navy-800/50">
+                    <button onclick="setMode('length')" id="btn-length" class="tab-btn flex-1 md:flex-none px-6 py-3 rounded-lg text-sm font-medium whitespace-nowrap">
+                        <i class="fas fa-ruler-combined mr-2 text-xs"></i>ความยาว
+                    </button>
+                    <button onclick="setMode('area')" id="btn-area" class="tab-btn flex-1 md:flex-none px-6 py-3 rounded-lg text-sm font-medium whitespace-nowrap">
+                        <i class="fas fa-chart-area mr-2 text-xs"></i>พื้นที่
+                    </button>
+                    <button onclick="setMode('weight')" id="btn-weight" class="tab-btn flex-1 md:flex-none px-6 py-3 rounded-lg text-sm font-medium whitespace-nowrap">
+                        <i class="fas fa-weight-hanging mr-2 text-xs"></i>น้ำหนัก
+                    </button>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="p-6 md:p-8">
+                
+                <!-- Input Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-8">
+                    <!-- Amount Input -->
+                    <div class="col-span-12 md:col-span-5">
+                        <label class="block text-navy-400 text-xs font-bold mb-2 uppercase tracking-widest ml-1 flex items-center gap-2">
+                            <i class="fas fa-calculator text-[10px]"></i> ระบุจำนวน (Amount)
+                        </label>
+                        <div class="relative group">
+                            <input type="text" inputmode="decimal" id="inputAmount" value="1" 
+                                   oninput="calculate()" onblur="formatInput(this)"
+                                   class="w-full glass-input text-3xl font-light p-4 pr-12 rounded-xl placeholder-slate-600 tracking-wide" 
+                                   placeholder="0.00">
+                            
+                            <!-- New Clear Button -->
+                            <button id="clearBtn" onclick="clearInput()" class="clear-btn absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-cyan-400 transition-colors">
+                                <i class="fas fa-times-circle text-xl"></i>
+                            </button>
+                        </div>
+                        <!-- Validation Message -->
+                        <p id="errorMsg" class="text-danger-500 text-xs mt-2 hidden pl-1 animate-pulse">
+                            <i class="fas fa-exclamation-triangle mr-1"></i> กรุณาระบุเป็นตัวเลขเท่านั้น
+                        </p>
+                    </div>
+
+                    <!-- Unit Select -->
+                    <div class="col-span-12 md:col-span-7">
+                        <label class="block text-navy-400 text-xs font-bold mb-2 uppercase tracking-widest ml-1 flex items-center gap-2">
+                            <i class="fas fa-exchange-alt text-[10px]"></i> หน่วยต้นทาง (From Unit)
+                        </label>
+                        <div class="relative">
+                            <select id="inputUnit" onchange="calculate()" 
+                                    class="w-full glass-input text-xl p-5 rounded-xl appearance-none cursor-pointer">
+                                <!-- Options populated by JS -->
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-6 text-navy-400">
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Result Display -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Left: Logic/Formula -->
+                    <div class="lg:col-span-1 order-2 lg:order-1">
+                        <div class="bg-navy-950/40 rounded-2xl p-6 border border-navy-800/60 h-full shadow-inner flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-navy-400 font-semibold text-xs uppercase mb-4 flex items-center tracking-wider">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-navy-400 mr-2 animate-pulse"></span>
+                                    สูตรคำนวณ (Logic)
+                                </h3>
+                                <div id="formulaDisplay" class="text-slate-300 text-sm font-mono leading-relaxed opacity-90">
+                                    <!-- Formula injected here -->
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 pt-4 border-t border-navy-800/50">
+                                <div class="flex items-center text-[10px] text-slate-500 font-light gap-2">
+                                    <i class="fas fa-shield-alt text-navy-600"></i>
+                                    <span>Verified by SI Standard</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Result Table -->
+                    <div class="lg:col-span-2 order-1 lg:order-2">
+                        <div class="bg-navy-950/20 rounded-2xl border border-navy-800/50 overflow-hidden shadow-lg min-h-[300px] flex flex-col">
+                            <div class="overflow-x-auto flex-grow">
+                                <table class="w-full text-left">
+                                    <thead>
+                                        <tr class="bg-navy-900/50 text-slate-400 text-[10px] uppercase tracking-wider border-b border-navy-800/50">
+                                            <th class="p-4 pl-6 font-semibold">หน่วยปลายทาง (Target)</th>
+                                            <th class="p-4 pr-6 text-right font-semibold">ผลลัพธ์ (Result)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="resultTableBody" class="divide-y divide-navy-800/30 text-slate-200">
+                                        <!-- Rows injected here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!-- Hint for Copy -->
+                            <div class="p-2 text-center text-[10px] text-navy-400/50 bg-navy-950/30 border-t border-navy-800/30">
+                                * แตะที่แถวเพื่อคัดลอก (Click row to copy)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="mt-8 text-center animate-fade-in relative z-20">
+            <a href="https://www.facebook.com/share/17Ry3bYA4z/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" 
+               class="inline-block px-4 py-2 rounded-full bg-navy-950/50 border border-navy-800/50 backdrop-blur-sm hover:bg-navy-900/80 hover:border-navy-400/50 transition-all duration-300 group cursor-pointer shadow-lg hover:shadow-navy-500/20">
+                <p class="text-slate-500 group-hover:text-cyan-400 text-[10px] font-medium tracking-[0.3em] uppercase flex items-center justify-center gap-2 transition-colors">
+                    <span class="w-1 h-1 rounded-full bg-navy-400 group-hover:bg-cyan-300 group-hover:shadow-[0_0_8px_rgba(103,232,249,0.8)] transition-all"></span>
+                    DESIGNED BY FIRSTFIRSTFIRST
+                    <span class="w-1 h-1 rounded-full bg-navy-400 group-hover:bg-cyan-300 group-hover:shadow-[0_0_8px_rgba(103,232,249,0.8)] transition-all"></span>
+                </p>
+            </a>
+        </footer>
+
+        <!-- Toast Notification Container -->
+        <div id="toast" class="fixed bottom-10 left-1/2 transform -translate-x-1/2 bg-cyan-500 text-navy-950 px-6 py-3 rounded-full shadow-neon font-bold text-sm hidden z-50 flex items-center gap-2">
+            <i class="fas fa-check-circle"></i> คัดลอกเรียบร้อย!
+        </div>
+    </div>
+
+    <script>
+        // --- Configuration ---
+        const definitions = {
+            length: {
+                baseUnitName: 'เมตร (m)',
+                units: [
+                    { id: 'm', name: 'เมตร (m)', factor: 1 },
+                    { id: 'km', name: 'กิโลเมตร (km)', factor: 1000 },
+                    { id: 'cm', name: 'เซนติเมตร (cm)', factor: 0.01 },
+                    { id: 'mm', name: 'มิลลิเมตร (mm)', factor: 0.001 },
+                    { id: 'wa', name: 'วา (Wa) [ไทย]', factor: 2 }, 
+                    { id: 'mi', name: 'ไมล์ (Miles)', factor: 1609.344 },
+                    { id: 'yd', name: 'หลา (Yards)', factor: 0.9144 },
+                    { id: 'ft', name: 'ฟุต (Feet)', factor: 0.3048 },
+                    { id: 'in', name: 'นิ้ว (Inches)', factor: 0.0254 },
+                ]
+            },
+            area: {
+                baseUnitName: 'ตารางเมตร (m²)',
+                units: [
+                    { id: 'sqm', name: 'ตารางเมตร (m²)', factor: 1 },
+                    { id: 'rai', name: 'ไร่ (Rai) [ไทย]', factor: 1600 },
+                    { id: 'ngan', name: 'งาน (Ngan) [ไทย]', factor: 400 },
+                    { id: 'sqwa', name: 'ตารางวา (Sq. Wa) [ไทย]', factor: 4 },
+                    { id: 'sqkm', name: 'ตารางกิโลเมตร (km²)', factor: 1000000 },
+                    { id: 'acre', name: 'เอเคอร์ (Acre)', factor: 4046.85642 },
+                    { id: 'hectare', name: 'เฮกตาร์ (Hectare)', factor: 10000 },
+                    { id: 'sqft', name: 'ตารางฟุต (ft²)', factor: 0.092903 },
+                ]
+            },
+            weight: {
+                baseUnitName: 'กรัม (g)',
+                units: [
+                    { id: 'kg', name: 'กิโลกรัม (kg)', factor: 1000 },
+                    { id: 'g', name: 'กรัม (g)', factor: 1 },
+                    { id: 'ton', name: 'ตัน (Ton)', factor: 1000000 },
+                    { id: 'lb', name: 'ปอนด์ (lbs)', factor: 453.59237 },
+                    { id: 'oz', name: 'ออนซ์ (oz)', factor: 28.34952 },
+                    { id: 'baht_gold', name: 'บาท (ทองคำ)', factor: 15.16 },
+                ]
+            }
+        };
+
+        let currentMode = 'length';
+
+        // --- Core Logic ---
+
+        function setMode(mode) {
+            currentMode = mode;
+            
+            // 1. Update Tab Styles
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`btn-${mode}`).classList.add('active');
+
+            // 2. Populate Select Option
+            const select = document.getElementById('inputUnit');
+            select.innerHTML = '';
+            
+            definitions[mode].units.forEach(unit => {
+                const option = document.createElement('option');
+                option.value = unit.id;
+                option.textContent = unit.name;
+                option.className = "text-slate-200 bg-slate-900 py-2"; 
+                select.appendChild(option);
+            });
+
+            // 3. Set Smart Defaults
+            if (mode === 'length') select.value = 'm';
+            if (mode === 'area') select.value = 'rai';
+            if (mode === 'weight') select.value = 'kg';
+
+            // 4. Trigger Calculation
+            calculate();
+        }
+
+        function formatNumber(num) {
+            if (num === 0) return '0';
+            if (!Number.isFinite(num)) return '-';
+            
+            if (Number.isInteger(num)) return num.toLocaleString();
+
+            // High Precision Formatting (up to 10 decimals)
+            return num.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 10 });
+        }
+
+        function convertToThaiArea(sqMeters) {
+            let remaining = sqMeters;
+            
+            const rai = Math.floor(remaining / 1600);
+            remaining %= 1600;
+            
+            const ngan = Math.floor(remaining / 400);
+            remaining %= 400;
+            
+            const sqWa = remaining / 4; 
+            
+            let parts = [];
+            
+            if (rai > 0) parts.push(`<span class="text-navy-400 font-bold text-lg">${rai.toLocaleString()}</span> <span class="text-xs text-slate-400">ไร่</span>`);
+            if (ngan > 0) parts.push(`<span class="text-navy-400 font-bold text-lg">${ngan}</span> <span class="text-xs text-slate-400">งาน</span>`);
+            if (sqWa > 0 || parts.length === 0) parts.push(`<span class="text-navy-400 font-bold text-lg">${parseFloat(sqWa.toFixed(10)).toLocaleString(undefined, {maximumFractionDigits: 10})}</span> <span class="text-xs text-slate-400">ตารางวา</span>`);
+            
+            return parts.join(' <span class="mx-2 text-slate-700 font-light">|</span> ');
+        }
+
+        function getRawInput() {
+            const raw = document.getElementById('inputAmount').value;
+            // Allow only numbers and dots/commas
+            const cleaned = raw.replace(/,/g, '');
+            const parsed = parseFloat(cleaned);
+            
+            // Validate: If input is not empty but parsed is NaN, return NaN
+            if (raw.trim() !== '' && isNaN(parsed)) return NaN;
+            return parsed;
+        }
+
+        function formatInput(el) {
+            const val = parseFloat(el.value.replace(/,/g, ''));
+            if (!isNaN(val)) {
+                el.value = val.toLocaleString(undefined, { maximumFractionDigits: 10 }); 
+            }
+        }
+        
+        // --- UI Interactions ---
+        function clearInput() {
+            const input = document.getElementById('inputAmount');
+            input.value = '';
+            input.focus();
+            calculate();
+        }
+
+        function copyToClipboard(text, unitName) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast();
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('hidden');
+            toast.classList.add('animate-toast');
+            
+            // Reset animation after it plays
+            setTimeout(() => {
+                toast.classList.remove('animate-toast');
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        function calculate() {
+            const inputEl = document.getElementById('inputAmount');
+            const clearBtn = document.getElementById('clearBtn');
+            const errorMsg = document.getElementById('errorMsg');
+            const resultBody = document.getElementById('resultTableBody');
+            const formulaDisplay = document.getElementById('formulaDisplay');
+            
+            // 1. Toggle Clear Button & Validation
+            if (inputEl.value.length > 0) {
+                clearBtn.classList.add('visible');
+            } else {
+                clearBtn.classList.remove('visible');
+            }
+
+            const amount = getRawInput();
+            
+            // 2. Handle Errors (NaN)
+            if (inputEl.value.trim() !== '' && isNaN(amount)) {
+                inputEl.classList.add('error');
+                errorMsg.classList.remove('hidden');
+                resultBody.innerHTML = '<tr><td colspan="2" class="p-8 text-center text-danger-500 font-bold"><i class="fas fa-times-circle text-4xl mb-2 block"></i>ข้อมูลไม่ถูกต้อง กรุณากรอกตัวเลข</td></tr>';
+                formulaDisplay.innerHTML = '<span class="text-danger-500">Error: Invalid Input</span>';
+                return;
+            } else {
+                inputEl.classList.remove('error');
+                errorMsg.classList.add('hidden');
+            }
+            
+            // 3. Handle Empty
+            if (inputEl.value.trim() === '' || isNaN(amount)) {
+                resultBody.innerHTML = '<tr><td colspan="2" class="p-6 text-center text-slate-500 text-sm italic">รอการป้อนข้อมูล...</td></tr>';
+                formulaDisplay.innerHTML = '<span class="text-slate-600">...</span>';
+                return;
+            }
+
+            const fromUnitId = document.getElementById('inputUnit').value;
+            const modeData = definitions[currentMode];
+            const fromUnit = modeData.units.find(u => u.id === fromUnitId);
+            const baseValue = amount * fromUnit.factor; 
+
+            // --- 4. Render Logic/Formula ---
+            let logicHtml = `
+                <div class="mb-3 pb-3 border-b border-navy-800/50">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="text-slate-500">Base Unit Factor</span>
+                        <span class="text-navy-300 font-mono">1 ${fromUnit.name.split(' ')[0]} ≈ ${formatNumber(fromUnit.factor)}</span>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <div class="text-[10px] text-slate-500 uppercase tracking-wide mb-1">Calculation Step</div>
+                    <div class="bg-black/20 p-3 rounded-lg border border-navy-800/30 break-all font-mono text-sm text-cyan-100">
+                        ${formatNumber(amount)} × ${formatNumber(fromUnit.factor)} <br>
+                        = <span class="text-navy-400 font-bold">${formatNumber(baseValue)}</span> <span class="text-xs text-slate-500">${modeData.baseUnitName}</span>
+                    </div>
+                </div>
+            `;
+            formulaDisplay.innerHTML = logicHtml;
+
+            // --- 5. Render Table ---
+            resultBody.innerHTML = '';
+
+            // Special Thai Area Row
+            if (currentMode === 'area') {
+                const thaiAreaStr = convertToThaiArea(baseValue);
+                // Strip HTML tags for clean copy if needed, but for Thai row we just copy text content usually.
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = thaiAreaStr;
+                const cleanThaiText = tempDiv.textContent.replace(/\s+/g, ' ').replace(/\|/g, '').trim(); 
+
+                const tr = document.createElement('tr');
+                tr.className = "bg-navy-900/40 border-l-2 border-navy-400 hover:bg-navy-900/60 transition-colors cursor-pointer group";
+                tr.onclick = () => copyToClipboard(cleanThaiText, 'Thai Full');
+                tr.innerHTML = `
+                    <td class="p-4 pl-6 text-sm font-semibold text-navy-300 flex items-center gap-2">
+                        <i class="fas fa-landmark text-xs opacity-70"></i> หน่วยไทย (ไร่-งาน-ตร.วา)
+                    </td>
+                    <td class="p-4 pr-6 text-right relative">
+                        ${thaiAreaStr}
+                        <div class="absolute inset-0 bg-cyan-400/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+                    </td>
+                `;
+                resultBody.appendChild(tr);
+            }
+
+            // Other rows
+            modeData.units.forEach(unit => {
+                const val = baseValue / unit.factor;
+                const displayVal = formatNumber(val);
+                const isSelected = unit.id === fromUnitId;
+                
+                const tr = document.createElement('tr');
+                tr.className = `table-row-hover transition-all duration-200 border-b border-navy-800/20 last:border-0 ${isSelected ? 'bg-navy-800/30' : ''} cursor-pointer group`;
+                
+                tr.onclick = () => copyToClipboard(displayVal, unit.name);
+
+                tr.innerHTML = `
+                    <td class="p-4 pl-6 text-sm ${isSelected ? 'text-navy-400 font-medium' : 'text-slate-400 group-hover:text-slate-200'}">
+                        ${unit.name} 
+                        ${isSelected ? '<span class="ml-2 inline-block w-1.5 h-1.5 rounded-full bg-navy-400 shadow-[0_0_8px_rgba(56,189,248,0.8)]"></span>' : ''}
+                    </td>
+                    <td class="p-4 pr-6 text-right font-mono text-lg ${isSelected ? 'text-navy-400 font-bold drop-shadow-[0_0_5px_rgba(56,189,248,0.5)]' : 'text-slate-200 group-hover:text-white'}">
+                        ${displayVal} <i class="fas fa-copy ml-2 text-xs opacity-0 group-hover:opacity-50 transition-opacity text-navy-400 absolute right-2 mt-2"></i>
+                    </td>
+                `;
+                resultBody.appendChild(tr);
+            });
+        }
+
+        // Init
+        setMode('length');
+    </script>
+</body>
+</html>
